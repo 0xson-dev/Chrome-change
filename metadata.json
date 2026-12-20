@@ -1,0 +1,6 @@
+{
+  "name": "Stealth Browser",
+  "description": "Chromium-powered privacy browser with isolated sessions and configurable fingerprint randomization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

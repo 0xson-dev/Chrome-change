@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Stealth Browser</string>
+
+    <!-- Mandatory Startup Dialog -->
+    <string name="startup_dialog_title">Bạn có muốn Randomizer?</string>
+    <string name="startup_dialog_description">Create a new randomized browser privacy session.</string>
+    <string name="startup_dialog_yes">YES — RANDOMIZE</string>
+    <string name="startup_dialog_no">NO — CONTINUE</string>
+    <string name="startup_dialog_profile_label">Privacy Profile</string>
+    <string name="startup_dialog_engine_note">Applies browser-level settings &amp; isolated session storage.</string>
+
+    <!-- Navigation & Actions -->
+    <string name="action_back">Back</string>
+    <string name="action_forward">Forward</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_home">Home</string>
+    <string name="action_close">Close</string>
+    <string name="action_new_tab">New Tab</string>
+    <string name="action_new_incognito">Incognito Tab</string>
+    <string name="action_tabs">Tabs</string>
+    <string name="action_menu">More options</string>
+    <string name="action_bookmark">Bookmark</string>
+    <string name="action_remove_bookmark">Remove bookmark</string>
+    <string name="action_share">Share</string>
+    <string name="action_copy_url">Copy URL</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_save">Save</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_open">Open</string>
+    <string name="action_randomize_now">Randomize Session</string>
+    <string name="action_reset_defaults">Reset Defaults</string>
+    <string name="action_find_in_page">Find in page</string>
+    <string name="action_desktop_site">Desktop site</string>
+    <string name="action_dark_mode">Dark mode</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_switch">Switch</string>
+
+    <!-- Omnibox / New Tab -->
+    <string name="omnibox_hint">Search or type URL</string>
+    <string name="new_tab_title">New Tab</string>
+    <string name="incognito_tab_title">Incognito</string>
+    <string name="incognito_banner_desc">Your browsing history, cookies, and site data from this session are cleared when you close this tab.</string>
+    <string name="quick_shortcuts">Shortcuts</string>
+    <string name="privacy_check_card_title">Active Privacy Session</string>
+    <string name="security_https">Connection is encrypted (HTTPS)</string>
+    <string name="security_http">Connection is not encrypted (HTTP)</string>
+    <string name="security_local">Stealth Browser internal page</string>
+
+    <!-- Menu Items -->
+    <string name="menu_randomizer">Randomizer</string>
+    <string name="menu_bookmarks">Bookmarks</string>
+    <string name="menu_history">History</string>
+    <string name="menu_downloads">Downloads</string>
+    <string name="menu_sessions">Sessions</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_find_in_page">Find in page</string>
+    <string name="menu_desktop_site">Desktop site</string>
+    <string name="menu_incognito">New Incognito tab</string>
+    <string name="menu_bookmark_added">Bookmark saved</string>
+    <string name="menu_bookmark_removed">Bookmark removed</string>
+    <string name="menu_url_copied">URL copied</string>
+    <string name="menu_session_randomized">New randomized session active</string>
+
+    <!-- Profiles -->
+    <string name="profile_balanced">Balanced Privacy</string>
+    <string name="profile_balanced_desc">Randomizes User-Agent, Accept-Language, timezone presentation, DNT, and protects WebRTC with minimal site breakage.</string>
+    <string name="profile_strict">Strict Privacy</string>
+    <string name="profile_strict_desc">Disables WebRTC peer IP exposure, blocks third-party cookies, hardens referrer &amp; viewport, enforces UTC or randomized timezone, and clears cache more aggressively.</string>
+    <string name="profile_minimal">Minimal Changes</string>
+    <string name="profile_minimal_desc">Keeps standard browser compatibility with Do Not Track and clean User-Agent rotation.</string>
+    <string name="profile_custom">Custom Configuration</string>
+    <string name="profile_custom_desc">Tailor each browser-level privacy property manually.</string>
+    <string name="profile_normal">Normal Mode</string>
+    <string name="profile_normal_desc">Standard browser settings without active fingerprint randomization.</string>
+
+    <!-- Randomizer Dashboard -->
+    <string name="randomizer_title">Randomizer Dashboard</string>
+    <string name="randomizer_subtitle">Browser-level privacy configuration</string>
+    <string name="randomizer_engine_capabilities">Engine Capabilities</string>
+    <string name="randomizer_limitation_note">Honest Scope: Stealth Browser only modifies browser-level APIs and Chromium WebView profile settings. It does not spoof hardware-level identifiers (GPU silicon, CPU serials, MAC, IMEI, Android ID, or native WebRTC kernel sockets).</string>
+    <string name="randomizer_ua_label">User-Agent</string>
+    <string name="randomizer_language_label">Language Preferences</string>
+    <string name="randomizer_timezone_label">Timezone Presentation</string>
+    <string name="randomizer_viewport_label">Viewport Characteristics</string>
+    <string name="randomizer_color_scheme_label">Color Scheme</string>
+    <string name="randomizer_dnt_label">Do Not Track (DNT / GPC)</string>
+    <string name="randomizer_webrtc_label">WebRTC Privacy</string>
+    <string name="randomizer_cookies_label">Block 3rd-Party Cookies</string>
+    <string name="randomizer_hardware_concurrency_label">navigator.hardwareConcurrency</string>
+    <string name="randomizer_device_memory_label">navigator.deviceMemory</string>
+    <string name="randomizer_canvas_noise_label">Canvas / WebGL Readback Jitter</string>
+    <string name="randomizer_js_storage_label">JavaScript Enabled</string>
+    <string name="randomizer_geolocation_label">Block Geolocation API</string>
+    <string name="randomizer_apply_to_session">Apply to Current Session</string>
+    <string name="randomizer_create_isolated">New Isolated Session</string>
+    <string name="randomizer_status_active">Randomized</string>
+    <string name="randomizer_status_normal">Standard</string>
+    <string name="webrtc_normal">Default</string>
+    <string name="webrtc_disable_non_proxied">Restrict Candidates</string>
+    <string name="webrtc_block_all">Block PeerConnection</string>
+    <string name="color_system">System</string>
+    <string name="color_light">Light</string>
+    <string name="color_dark">Dark</string>
+
+    <!-- Sessions -->
+    <string name="sessions_title">Isolated Sessions</string>
+    <string name="sessions_subtitle">Separate cookies, storage &amp; privacy configs</string>
+    <string name="sessions_multi_profile_supported">Chromium Multi-Profile Isolation: Active</string>
+    <string name="sessions_multi_profile_fallback">Single-Profile Fallback: Automatic cookie &amp; storage partitioning on switch</string>
+    <string name="sessions_new_randomized">New Randomized Session</string>
+    <string name="sessions_clear_data">Clear Data</string>
+    <string name="sessions_clear_all">Clear All Session Data</string>
+    <string name="sessions_data_cleared">Session cookies, cache, and storage cleared</string>
+    <string name="sessions_active_badge">ACTIVE</string>
+    <string name="sessions_incognito_badge">INCOGNITO</string>
+    <string name="sessions_tabs_count">%1$d tabs</string>
+    <string name="sessions_delete_confirm">Delete session and wipe all its cookies and storage?</string>
+
+    <!-- Tabs -->
+    <string name="tabs_title">Tabs</string>
+    <string name="tabs_regular">Tabs</string>
+    <string name="tabs_incognito">Incognito</string>
+    <string name="tabs_close_all">Close all</string>
+    <string name="tabs_empty">No open tabs</string>
+    <string name="tabs_empty_incognito">No Incognito tabs</string>
+
+    <!-- Bookmarks -->
+    <string name="bookmarks_title">Bookmarks</string>
+    <string name="bookmarks_empty">No bookmarks yet</string>
+    <string name="bookmarks_empty_desc">Tap the star icon while browsing to save pages locally.</string>
+    <string name="bookmarks_add_title">Add Bookmark</string>
+    <string name="bookmarks_name_hint">Title</string>
+    <string name="bookmarks_url_hint">URL</string>
+
+    <!-- History -->
+    <string name="history_title">Browsing History</string>
+    <string name="history_empty">No browsing history</string>
+    <string name="history_empty_desc">Incognito tabs never record history.</string>
+    <string name="history_clear_all">Clear History</string>
+    <string name="history_search_hint">Search history</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Downloads</string>
+    <string name="downloads_empty">No downloads yet</string>
+    <string name="downloads_empty_desc">Downloaded files appear here and in your device Downloads folder.</string>
+    <string name="downloads_status_queued">Queued</string>
+    <string name="downloads_status_downloading">Downloading…</string>
+    <string name="downloads_status_completed">Completed</string>
+    <string name="downloads_status_failed">Failed</string>
+    <string name="downloads_started">Download started: %1$s</string>
+    <string name="downloads_error_open">No app found to open this file</string>
+
+    <!-- Find in Page -->
+    <string name="find_hint">Find in page…</string>
+    <string name="find_matches">%1$d / %2$d</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_general">General</string>
+    <string name="settings_section_appearance">Appearance &amp; Language</string>
+    <string name="settings_section_privacy">Privacy &amp; Data</string>
+    <string name="settings_section_about">Engine &amp; Scope</string>
+    <string name="settings_search_engine">Search Engine</string>
+    <string name="settings_homepage">Homepage URL</string>
+    <string name="settings_language">App Language</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_vi">Tiếng Việt</string>
+    <string name="settings_theme">Theme Mode</string>
+    <string name="settings_theme_system">Follow System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_startup_prompt">Always show Randomizer prompt on launch</string>
+    <string name="settings_startup_prompt_desc">Recommended. Displays the session privacy prompt every time the app starts.</string>
+    <string name="settings_default_profile">Default Randomizer Profile</string>
+    <string name="settings_clear_browsing_data">Clear Browsing Data</string>
+    <string name="settings_clear_browsing_data_desc">Wipe cookies, cache, web storage, and history</string>
+    <string name="settings_engine_label">Rendering Engine</string>
+    <string name="settings_multi_profile_label">Profile Isolation</string>
+    <string name="settings_document_start_js_label">Document-Start Privacy Injection</string>
+    <string name="settings_supported">Supported</string>
+    <string name="settings_fallback">Fallback Mode</string>
+    <string name="settings_version">Version 1.0.0</string>
+</resources>

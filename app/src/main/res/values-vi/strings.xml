@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Stealth Browser</string>
+
+    <!-- Mandatory Startup Dialog -->
+    <string name="startup_dialog_title">Bạn có muốn Randomizer?</string>
+    <string name="startup_dialog_description">Tạo một phiên duyệt web riêng tư mới với cấu hình ngẫu nhiên.</string>
+    <string name="startup_dialog_yes">YES — RANDOMIZE</string>
+    <string name="startup_dialog_no">NO — CONTINUE</string>
+    <string name="startup_dialog_profile_label">Cấu hình bảo mật</string>
+    <string name="startup_dialog_engine_note">Áp dụng thiết lập cấp trình duyệt &amp; lưu trữ phiên cô lập.</string>
+
+    <!-- Navigation & Actions -->
+    <string name="action_back">Quay lại</string>
+    <string name="action_forward">Tiến tới</string>
+    <string name="action_refresh">Tải lại</string>
+    <string name="action_stop">Dừng</string>
+    <string name="action_home">Trang chủ</string>
+    <string name="action_close">Đóng</string>
+    <string name="action_new_tab">Thẻ mới</string>
+    <string name="action_new_incognito">Thẻ ẩn danh</string>
+    <string name="action_tabs">Thẻ</string>
+    <string name="action_menu">Tùy chọn khác</string>
+    <string name="action_bookmark">Đánh dấu</string>
+    <string name="action_remove_bookmark">Xóa dấu trang</string>
+    <string name="action_share">Chia sẻ</string>
+    <string name="action_copy_url">Sao chép URL</string>
+    <string name="action_clear">Xóa</string>
+    <string name="action_delete">Xóa bỏ</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_apply">Áp dụng</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_edit">Sửa</string>
+    <string name="action_open">Mở</string>
+    <string name="action_randomize_now">Tạo phiên ngẫu nhiên</string>
+    <string name="action_reset_defaults">Đặt lại mặc định</string>
+    <string name="action_find_in_page">Tìm trong trang</string>
+    <string name="action_desktop_site">Trang web cho máy tính</string>
+    <string name="action_dark_mode">Chế độ tối</string>
+    <string name="action_retry">Thử lại</string>
+    <string name="action_switch">Chuyển</string>
+
+    <!-- Omnibox / New Tab -->
+    <string name="omnibox_hint">Tìm kiếm hoặc nhập URL</string>
+    <string name="new_tab_title">Thẻ mới</string>
+    <string name="incognito_tab_title">Ẩn danh</string>
+    <string name="incognito_banner_desc">Lịch sử duyệt web, cookie và dữ liệu trang của phiên này sẽ bị xóa khi bạn đóng thẻ.</string>
+    <string name="quick_shortcuts">Lối tắt</string>
+    <string name="privacy_check_card_title">Phiên bảo mật đang hoạt động</string>
+    <string name="security_https">Kết nối được mã hóa (HTTPS)</string>
+    <string name="security_http">Kết nối không được mã hóa (HTTP)</string>
+    <string name="security_local">Trang nội bộ Stealth Browser</string>
+
+    <!-- Menu Items -->
+    <string name="menu_randomizer">Randomizer</string>
+    <string name="menu_bookmarks">Dấu trang</string>
+    <string name="menu_history">Lịch sử</string>
+    <string name="menu_downloads">Tệp đã tải</string>
+    <string name="menu_sessions">Phiên cô lập</string>
+    <string name="menu_settings">Cài đặt</string>
+    <string name="menu_find_in_page">Tìm trong trang</string>
+    <string name="menu_desktop_site">Trang web máy tính</string>
+    <string name="menu_incognito">Thẻ ẩn danh mới</string>
+    <string name="menu_bookmark_added">Đã lưu dấu trang</string>
+    <string name="menu_bookmark_removed">Đã xóa dấu trang</string>
+    <string name="menu_url_copied">Đã sao chép URL</string>
+    <string name="menu_session_randomized">Đã kích hoạt phiên ngẫu nhiên mới</string>
+
+    <!-- Profiles -->
+    <string name="profile_balanced">Bảo mật cân bằng</string>
+    <string name="profile_balanced_desc">Ngẫu nhiên hóa User-Agent, Accept-Language, múi giờ hiển thị, DNT và bảo vệ WebRTC với khả năng tương thích tốt.</string>
+    <string name="profile_strict">Bảo mật nghiêm ngặt</string>
+    <string name="profile_strict_desc">Chặn lộ IP qua WebRTC, chặn cookie bên thứ 3, tăng cường referrer &amp; viewport, dùng múi giờ UTC/ngẫu nhiên và dọn cache mạnh hơn.</string>
+    <string name="profile_minimal">Thay đổi tối thiểu</string>
+    <string name="profile_minimal_desc">Giữ tương thích chuẩn với Do Not Track và xoay vòng User-Agent an toàn.</string>
+    <string name="profile_custom">Cấu hình tùy chỉnh</string>
+    <string name="profile_custom_desc">Tùy chỉnh thủ công từng thuộc tính bảo mật cấp trình duyệt.</string>
+    <string name="profile_normal">Chế độ thường</string>
+    <string name="profile_normal_desc">Thiết lập trình duyệt chuẩn không bật ngẫu nhiên hóa dấu vân tay.</string>
+
+    <!-- Randomizer Dashboard -->
+    <string name="randomizer_title">Bảng điều khiển Randomizer</string>
+    <string name="randomizer_subtitle">Cấu hình bảo mật cấp trình duyệt</string>
+    <string name="randomizer_engine_capabilities">Khả năng engine</string>
+    <string name="randomizer_limitation_note">Phạm vi minh bạch: Stealth Browser chỉ thay đổi API cấp trình duyệt và cấu hình hồ sơ Chromium WebView. Không giả mạo định danh phần cứng (GPU thực, serial CPU, MAC, IMEI, Android ID hay socket WebRTC tầng nhân).</string>
+    <string name="randomizer_ua_label">User-Agent</string>
+    <string name="randomizer_language_label">Ngôn ngữ ưu tiên</string>
+    <string name="randomizer_timezone_label">Múi giờ hiển thị</string>
+    <string name="randomizer_viewport_label">Đặc tính Viewport</string>
+    <string name="randomizer_color_scheme_label">Giao diện màu (prefers-color-scheme)</string>
+    <string name="randomizer_dnt_label">Không theo dõi (DNT / GPC)</string>
+    <string name="randomizer_webrtc_label">Bảo mật WebRTC</string>
+    <string name="randomizer_cookies_label">Chặn cookie bên thứ 3</string>
+    <string name="randomizer_hardware_concurrency_label">navigator.hardwareConcurrency</string>
+    <string name="randomizer_device_memory_label">navigator.deviceMemory</string>
+    <string name="randomizer_canvas_noise_label">Nhiễu nhẹ đọc Canvas / WebGL</string>
+    <string name="randomizer_js_storage_label">Bật JavaScript</string>
+    <string name="randomizer_geolocation_label">Chặn API Vị trí (Geolocation)</string>
+    <string name="randomizer_apply_to_session">Áp dụng cho phiên hiện tại</string>
+    <string name="randomizer_create_isolated">Tạo phiên cô lập mới</string>
+    <string name="randomizer_status_active">Đã ngẫu nhiên</string>
+    <string name="randomizer_status_normal">Mặc định</string>
+    <string name="webrtc_normal">Mặc định</string>
+    <string name="webrtc_disable_non_proxied">Hạn chế ứng viên IP</string>
+    <string name="webrtc_block_all">Chặn PeerConnection</string>
+    <string name="color_system">Hệ thống</string>
+    <string name="color_light">Sáng</string>
+    <string name="color_dark">Tối</string>
+
+    <!-- Sessions -->
+    <string name="sessions_title">Phiên cô lập</string>
+    <string name="sessions_subtitle">Cookie, lưu trữ &amp; cấu hình bảo mật độc lập</string>
+    <string name="sessions_multi_profile_supported">Cô lập đa hồ sơ Chromium: Đang bật</string>
+    <string name="sessions_multi_profile_fallback">Dự phòng đơn hồ sơ: Tự động phân tách cookie &amp; storage khi chuyển phiên</string>
+    <string name="sessions_new_randomized">Phiên ngẫu nhiên mới</string>
+    <string name="sessions_clear_data">Xóa dữ liệu</string>
+    <string name="sessions_clear_all">Xóa mọi dữ liệu phiên</string>
+    <string name="sessions_data_cleared">Đã xóa cookie, cache và dữ liệu lưu trữ của phiên</string>
+    <string name="sessions_active_badge">ĐANG DÙNG</string>
+    <string name="sessions_incognito_badge">ẨN DANH</string>
+    <string name="sessions_tabs_count">%1$d thẻ</string>
+    <string name="sessions_delete_confirm">Xóa phiên này và dọn sạch toàn bộ cookie cùng dữ liệu lưu trữ?</string>
+
+    <!-- Tabs -->
+    <string name="tabs_title">Quản lý thẻ</string>
+    <string name="tabs_regular">Thẻ thường</string>
+    <string name="tabs_incognito">Ẩn danh</string>
+    <string name="tabs_close_all">Đóng tất cả</string>
+    <string name="tabs_empty">Chưa có thẻ nào</string>
+    <string name="tabs_empty_incognito">Chưa có thẻ ẩn danh</string>
+
+    <!-- Bookmarks -->
+    <string name="bookmarks_title">Dấu trang</string>
+    <string name="bookmarks_empty">Chưa có dấu trang nào</string>
+    <string name="bookmarks_empty_desc">Chạm biểu tượng ngôi sao khi duyệt web để lưu trang cục bộ.</string>
+    <string name="bookmarks_add_title">Thêm dấu trang</string>
+    <string name="bookmarks_name_hint">Tiêu đề</string>
+    <string name="bookmarks_url_hint">URL</string>
+
+    <!-- History -->
+    <string name="history_title">Lịch sử duyệt web</string>
+    <string name="history_empty">Chưa có lịch sử</string>
+    <string name="history_empty_desc">Thẻ ẩn danh không bao giờ lưu lịch sử.</string>
+    <string name="history_clear_all">Xóa lịch sử</string>
+    <string name="history_search_hint">Tìm kiếm lịch sử</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Tệp đã tải xuống</string>
+    <string name="downloads_empty">Chưa có tệp tải xuống</string>
+    <string name="downloads_empty_desc">Tệp đã tải sẽ hiển thị tại đây và trong thư mục Tải xuống trên thiết bị.</string>
+    <string name="downloads_status_queued">Đang chờ</string>
+    <string name="downloads_status_downloading">Đang tải…</string>
+    <string name="downloads_status_completed">Hoàn tất</string>
+    <string name="downloads_status_failed">Thất bại</string>
+    <string name="downloads_started">Bắt đầu tải: %1$s</string>
+    <string name="downloads_error_open">Không tìm thấy ứng dụng để mở tệp này</string>
+
+    <!-- Find in Page -->
+    <string name="find_hint">Tìm trong trang…</string>
+    <string name="find_matches">%1$d / %2$d</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_section_general">Chung</string>
+    <string name="settings_section_appearance">Giao diện &amp; Ngôn ngữ</string>
+    <string name="settings_section_privacy">Bảo mật &amp; Dữ liệu</string>
+    <string name="settings_section_about">Engine &amp; Phạm vi</string>
+    <string name="settings_search_engine">Công cụ tìm kiếm</string>
+    <string name="settings_homepage">Trang chủ mặc định</string>
+    <string name="settings_language">Ngôn ngữ ứng dụng</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_vi">Tiếng Việt</string>
+    <string name="settings_theme">Chế độ giao diện</string>
+    <string name="settings_theme_system">Theo hệ thống</string>
+    <string name="settings_theme_light">Sáng</string>
+    <string name="settings_theme_dark">Tối</string>
+    <string name="settings_startup_prompt">Luôn hiển thị hộp thoại Randomizer khi mở ứng dụng</string>
+    <string name="settings_startup_prompt_desc">Khuyến nghị. Hiển thị hộp thoại bảo mật phiên mỗi lần khởi động.</string>
+    <string name="settings_default_profile">Cấu hình Randomizer mặc định</string>
+    <string name="settings_clear_browsing_data">Xóa dữ liệu duyệt web</string>
+    <string name="settings_clear_browsing_data_desc">Dọn sạch cookie, cache, web storage và lịch sử</string>
+    <string name="settings_engine_label">Engine kết xuất</string>
+    <string name="settings_multi_profile_label">Cô lập hồ sơ</string>
+    <string name="settings_document_start_js_label">Tiêm bảo mật khi khởi tạo tài liệu</string>
+    <string name="settings_supported">Hỗ trợ</string>
+    <string name="settings_fallback">Chế độ dự phòng</string>
+    <string name="settings_version">Phiên bản 1.0.0</string>
+</resources>
