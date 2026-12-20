@@ -5,12 +5,17 @@ import android.app.DownloadManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.Color
 import android.net.Uri
+import android.os.Build
 import android.os.Environment
+import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.webkit.GeolocationPermissions
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.URLUtil
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -71,6 +76,8 @@ class WebViewPool(
             existing.sessionId == session.id &&
             existing.profileName == session.webViewProfileName
         ) {
+            (existing.webView.parent as? ViewGroup)?.removeView(existing.webView)
+            existing.webView.onResume()
             return existing.webView
         }
         // Destroy old instance if session/profile changed so setProfile() stays strictly valid.
@@ -79,7 +86,13 @@ class WebViewPool(
             pool.remove(tab.id)
         }
 
-        val webView = WebView(context)
+        val webView = WebView(context).apply {
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT,
+            )
+            setBackgroundColor(if (darkMode) Color.parseColor("#0D1520") else Color.WHITE)
+        }
         val managed = ManagedWebView(
             webView = webView,
             sessionId = session.id,
@@ -138,6 +151,7 @@ class WebViewPool(
     fun applyDarkModeAll(tabs: List<BrowserTab>, darkMode: Boolean) {
         val tabsById = tabs.associateBy { it.id }
         pool.forEach { (tabId, managed) ->
+            managed.webView.setBackgroundColor(if (darkMode) Color.parseColor("#0D1520") else Color.WHITE)
             if (capabilities.supportsAlgorithmicDarkening) {
                 runCatching {
                     WebSettingsCompat.setAlgorithmicDarkeningAllowed(managed.webView.settings, darkMode)
@@ -227,6 +241,7 @@ class WebViewPool(
         settings.mediaPlaybackRequiresUserGesture = true
         settings.cacheMode = if (session.isIncognito) WebSettings.LOAD_NO_CACHE else WebSettings.LOAD_DEFAULT
         settings.setSupportMultipleWindows(false)
+        settings.javaScriptCanOpenWindowsAutomatically = true
 
         if (capabilities.supportsSafeBrowsing) {
             runCatching { WebSettingsCompat.setSafeBrowsingEnabled(settings, true) }
@@ -342,6 +357,49 @@ class WebViewPool(
                     callbacks.onPageCommittedForHistory(tab.id, title, finalUrl)
                 }
             }
+
+            override fun onReceivedError(
+                view: WebView?,
+                request: WebResourceRequest?,
+                error: WebResourceError?,
+            ) {
+                super.onReceivedError(view, request, error)
+                if (request?.isForMainFrame != true) return
+                val failedUrl = request.url?.toString().orEmpty()
+                val description = error?.description?.toString().orEmpty()
+                val bg = if (darkMode) "#0D1520" else "#F4F7FA"
+                val card = if (darkMode) "#152030" else "#FFFFFF"
+                val fg = if (darkMode) "#E8F0F8" else "#102030"
+                val muted = if (darkMode) "#8DA2B8" else "#53677C"
+                val safeUrl = htmlEscape(failedUrl)
+                val safeDesc = htmlEscape(description.ifBlank { "Unable to load page" })
+                val html = """
+                    <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"/>
+                    <style>body{margin:0;padding:24px;font-family:sans-serif;background:$bg;color:$fg;display:flex;align-items:center;justify-content:center;min-height:80vh;box-sizing:border-box}
+                    .card{background:$card;border-radius:16px;padding:24px;max-width:420px;width:100%;box-sizing:border-box}
+                    h2{margin:0 0 8px;font-size:18px}p{margin:0 0 12px;color:$muted;font-size:14px;word-break:break-all}
+                    a{display:inline-block;background:#00BFA5;color:#08121A;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:10px}</style>
+                    </head><body><div class="card"><h2>Page could not be loaded</h2><p>$safeDesc</p><p>$safeUrl</p>
+                    <a href="$safeUrl">Retry</a></div></body></html>
+                """.trimIndent()
+                view?.loadDataWithBaseURL(failedUrl.ifBlank { null }, html, "text/html", "UTF-8", failedUrl.ifBlank { null })
+            }
+
+            override fun onRenderProcessGone(
+                view: WebView?,
+                detail: RenderProcessGoneDetail?,
+            ): Boolean {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    val crashed = pool[tab.id]
+                    if (crashed != null && crashed.webView === view) {
+                        pool.remove(tab.id)
+                        destroyWebView(crashed)
+                    }
+                    callbacks.onLoadingChanged(tab.id, false)
+                    return true
+                }
+                return super.onRenderProcessGone(view, detail)
+            }
         }
     }
 
@@ -415,5 +473,14 @@ class WebViewPool(
             managed.webView.removeAllViews()
             managed.webView.destroy()
         }
+    }
+
+    private fun htmlEscape(raw: String): String {
+        return raw
+            .replace("&", "&amp;")
+            .replace("<", "&lt;")
+            .replace(">", "&gt;")
+            .replace("\"", "&quot;")
+            .replace("'", "&#39;")
     }
 }

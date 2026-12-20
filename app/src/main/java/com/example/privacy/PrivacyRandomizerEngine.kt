@@ -234,9 +234,6 @@ object PrivacyRandomizerEngine {
         if (config.globalPrivacyControl) {
             headers["Sec-GPC"] = "1"
         }
-        if (config.stripReferrer) {
-            headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-        }
         return headers
     }
 
@@ -269,7 +266,7 @@ object PrivacyRandomizerEngine {
         return buildString {
             append("(function(){'use strict';")
             append("if(window.__stealthApplied)return;window.__stealthApplied=true;")
-            append("const def=(obj,prop,val)=>{try{Object.defineProperty(obj,prop,{get:()=>val,configurable:true});}catch(e){}};")
+            append("const def=(obj,prop,val)=>{try{Object.defineProperty(obj,prop,{get:()=>val,enumerable:true,configurable:true});}catch(e){}};")
 
             if (effectiveUa.isNotBlank()) {
                 append("def(navigator,'userAgent','$escapedUa');")
@@ -293,7 +290,7 @@ object PrivacyRandomizerEngine {
             }
             if (config.timezoneId.isNotBlank()) {
                 append("try{const _origResolved=Intl.DateTimeFormat.prototype.resolvedOptions;")
-                append("Intl.DateTimeFormat.prototype.resolvedOptions=function(){const r=_origResolved.apply(this,arguments);r.timeZone='$escapedTz';return r;};")
+                append("Intl.DateTimeFormat.prototype.resolvedOptions=function(){const r=_origResolved.apply(this,arguments);try{if(r&&typeof r==='object')r.timeZone='$escapedTz';}catch(e){}return r;};")
                 append("Date.prototype.getTimezoneOffset=function(){return ${config.timezoneOffsetMinutes};};}catch(e){}")
             }
             if (config.viewportWidth > 0 && config.viewportHeight > 0 && !desktopMode) {
@@ -302,10 +299,20 @@ object PrivacyRandomizerEngine {
             }
             if (colorSchemeStr.isNotEmpty()) {
                 append("try{const _origMM=window.matchMedia.bind(window);")
-                append("window.matchMedia=function(q){const m=_origMM(q);if(typeof q==='string'&&q.includes('prefers-color-scheme')){")
-                append("const wantsDark=q.includes('dark');const isDark=('$colorSchemeStr'==='dark');")
-                append("const matches=wantsDark?isDark:!isDark;")
-                append("return Object.assign(Object.create(Object.getPrototypeOf(m)),{media:q,matches:matches,onchange:null,addListener:()=>{},removeListener:()=>{},addEventListener:()=>{},removeEventListener:()=>{},dispatchEvent:()=>false});}return m;};}catch(e){}")
+                append("window.matchMedia=function(q){const m=_origMM(q);try{if(typeof q==='string'&&q.indexOf('prefers-color-scheme')!==-1){")
+                append("const isDark=('$colorSchemeStr'==='dark');let matches=m.matches;")
+                append("if(q.indexOf('dark')!==-1)matches=isDark;else if(q.indexOf('light')!==-1)matches=!isDark;else if(q.indexOf('no-preference')!==-1)matches=false;")
+                append("const p=Object.create(Object.getPrototypeOf(m));")
+                append("Object.defineProperties(p,{")
+                append("media:{get:()=>q,enumerable:true,configurable:true},")
+                append("matches:{get:()=>matches,enumerable:true,configurable:true},")
+                append("onchange:{value:null,writable:true,enumerable:true,configurable:true},")
+                append("addListener:{value:()=>{},configurable:true},")
+                append("removeListener:{value:()=>{},configurable:true},")
+                append("addEventListener:{value:()=>{},configurable:true},")
+                append("removeEventListener:{value:()=>{},configurable:true},")
+                append("dispatchEvent:{value:()=>false,configurable:true}")
+                append("});return p;}}catch(e){}return m;};}catch(e){}")
             }
             when (config.webRtcPolicy) {
                 WebRtcPolicy.BLOCK_ALL -> {
@@ -316,7 +323,8 @@ object PrivacyRandomizerEngine {
                 WebRtcPolicy.RESTRICT_CANDIDATES -> {
                     append("try{const _OrigPC=window.RTCPeerConnection||window.webkitRTCPeerConnection;")
                     append("if(_OrigPC){const PatchedPC=function(cfg,cons){const next=Object.assign({},cfg||{});next.iceServers=[];next.iceTransportPolicy='relay';return new _OrigPC(next,cons);};")
-                    append("PatchedPC.prototype=_OrigPC.prototype;def(window,'RTCPeerConnection',PatchedPC);def(window,'webkitRTCPeerConnection',PatchedPC);}}catch(e){}")
+                    append("PatchedPC.prototype=_OrigPC.prototype;try{Object.setPrototypeOf(PatchedPC,_OrigPC);}catch(e){}")
+                    append("def(window,'RTCPeerConnection',PatchedPC);def(window,'webkitRTCPeerConnection',PatchedPC);}}catch(e){}")
                 }
                 WebRtcPolicy.DEFAULT -> Unit
             }
@@ -328,8 +336,8 @@ object PrivacyRandomizerEngine {
                 append("try{const seed=${config.canvasNoiseSeed};const jitter=(x)=>((x^seed)&1);")
                 append("const _origGetImageData=CanvasRenderingContext2D.prototype.getImageData;")
                 append("CanvasRenderingContext2D.prototype.getImageData=function(x,y,w,h){const img=_origGetImageData.call(this,x,y,w,h);")
-                append("const d=img.data;const step=Math.max(4,Math.floor(d.length/64)*4);")
-                append("for(let i=0;i<d.length;i+=step){d[i]=Math.min(255,Math.max(0,d[i]+(jitter(i)?1:-1)));}return img;};}catch(e){}")
+                append("try{const d=img&&img.data;if(d&&d.length){const step=Math.max(4,Math.floor(d.length/64)*4);")
+                append("for(let i=0;i<d.length;i+=step){d[i]=Math.min(255,Math.max(0,d[i]+(jitter(i)?1:-1)));}}}catch(e){}return img;};}catch(e){}")
             }
             append("})();")
         }

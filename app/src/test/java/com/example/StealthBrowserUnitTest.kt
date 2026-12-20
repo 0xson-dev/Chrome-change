@@ -38,11 +38,14 @@ class StealthBrowserUnitTest {
         assertEquals("1", headers["DNT"])
         assertEquals("1", headers["Sec-GPC"])
         assertEquals(cfg.acceptLanguage, headers["Accept-Language"])
+        assertFalse(headers.containsKey("Referrer-Policy"))
 
         val script = PrivacyRandomizerEngine.buildPrivacyScript(cfg)
         assertTrue(script.contains("navigator,'doNotTrack','1'"))
         assertTrue(script.contains("RTCPeerConnection"))
         assertTrue(script.contains(cfg.timezoneId))
+        assertFalse(script.contains("Object.assign(Object.create("))
+        assertTrue(script.contains("Object.defineProperties(p,{"))
     }
 
     @Test
